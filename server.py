@@ -12,7 +12,8 @@ from typing import Any
 from urllib.parse import quote
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from cryptography import x509
 from cryptography.hazmat.primitives.serialization import Encoding
 
@@ -384,7 +385,10 @@ async def index():
     page = Path(__file__).with_name("test_client.html")
     if page.exists():
         return FileResponse(page)
-    return JSONResponse({"service": "E2EE Chat Relay", "ws": "/ws"})
+    return RedirectResponse("/client/")
+
+
+app.mount("/client", StaticFiles(directory=Path(__file__).with_name("client"), html=True), name="client")
 
 
 def tls_options_from_env() -> dict[str, str]:
