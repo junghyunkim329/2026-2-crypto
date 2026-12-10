@@ -478,6 +478,9 @@
   // ------------------------------------------------------------------------
 
   function defaultServerUrl() {
+    if (location.hostname.endsWith('.vercel.app')) {
+      return 'wss://crypto-e2ee-chat.onrender.com/ws';
+    }
     if (location.protocol === 'http:' || location.protocol === 'https:') {
       return `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`;
     }
